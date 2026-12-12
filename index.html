@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruang Kerja LPPM</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="ui">
+      <h3>Kontroler Room</h3>
+
+      <div class="group">
+        <label>Sudut Pandang Kamera:</label>
+        <div class="btn-row">
+          <button id="btnFront">Tampak Depan</button>
+          <button id="btnTop">Tampak Atas</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <label>Intensitas Cahaya: <span id="valInt">1.2</span></label>
+        <input type="range" id="lightIntensity" min="0.1" max="3" step="0.1" value="1.2" />
+
+        <label>Warna Cahaya:</label>
+        <input type="color" id="lightColor" value="#ffffff" />
+
+        <button id="btnDayNight" class="alt">Mode: Siang</button>
+      </div>
+
+      <div class="group">
+        <label>Pilih Benda:</label>
+        <select id="objectSelect">
+          <option value="meja">1. Meja Kerja</option>
+          <option value="kursi">2. Kursi Kerja</option>
+          <option value="lemari">3. Lemari Arsip</option>
+          <option value="lampu">4. Lampu Meja</option>
+          <option value="tanaman">5. Tanaman Pot</option>
+        </select>
+
+        <label>Posisi (Geser X / Z):</label>
+        <div class="btn-row">
+          <button onclick="ubahTransform('pos', 'x', -0.2)">X -</button>
+          <button onclick="ubahTransform('pos', 'x', 0.2)">X +</button>
+          <button onclick="ubahTransform('pos', 'z', -0.2)">Z -</button>
+          <button onclick="ubahTransform('pos', 'z', 0.2)">Z +</button>
+        </div>
+
+        <label>Rotasi (Putar Sumbu Y):</label>
+        <div class="btn-row">
+          <button onclick="ubahTransform('rot', 'y', -0.25)">Putar Kiri</button>
+          <button onclick="ubahTransform('rot', 'y', 0.25)">Putar Kanan</button>
+        </div>
+
+        <label>Skala (Perbesar / Perkecil):</label>
+        <div class="btn-row">
+          <button onclick="ubahTransform('scale', 'all', -0.1)">Kecil -</button>
+          <button onclick="ubahTransform('scale', 'all', 0.1)">Besar +</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
